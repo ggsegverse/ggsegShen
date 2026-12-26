@@ -34,6 +34,7 @@ pak::pak("ggsegverse/ggsegShen")
 ``` r
 
 library(ggseg)
+library(ggseg.formats)
 library(ggsegShen)
 
 plot(shen268_cortical())
