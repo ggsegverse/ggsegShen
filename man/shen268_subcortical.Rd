@@ -39,9 +39,9 @@ from resting-state fMRI data for network node identification.
 \doi{10.1016/j.neuroimage.2013.05.081}
 }
 \seealso{
-Other ggseg_atlases: 
-\code{\link{shen268_cerebellar}()},
-\code{\link{shen268_cortical}()}
+Other ggseg_atlases:
+\code{\link[=shen268_cerebellar]{shen268_cerebellar()}},
+\code{\link[=shen268_cortical]{shen268_cortical()}}
 }
 \concept{ggseg_atlases}
 \concept{subcortical_atlases}

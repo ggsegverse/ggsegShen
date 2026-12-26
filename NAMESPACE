@@ -3,4 +3,4 @@
 export(shen268_cerebellar)
 export(shen268_cortical)
 export(shen268_subcortical)
-import(ggseg.formats)
+importFrom(ggseg.formats,is_ggseg_atlas)
