@@ -53,21 +53,21 @@ shen268_subcortical()
 #> Type: subcortical
 #> Regions: 15
 #> Hemispheres: right, left
-#> Views: axial_1, axial_2, axial_3, axial_4, coronal_1, coronal_2, coronal_3
+#> Views: axial_2, coronal_1, coronal_2
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>     hemi     region            label
-#> 1  right region 099 Right_Region_099
-#> 2  right region 121 Right_Region_121
-#> 3  right region 125 Right_Region_125
-#> 4  right region 126 Right_Region_126
-#> 5  right region 127 Right_Region_127
-#> 6  right region 128 Right_Region_128
-#> 7  right region 132 Right_Region_132
-#> 8   left region 231  Left_Region_231
-#> 9   left region 258  Left_Region_258
-#> 10  left region 259  Left_Region_259
+#>     hemi     region            label    display
+#> 1  right region 099 Right_Region_099 Region_099
+#> 2  right region 121 Right_Region_121 Region_121
+#> 3  right region 125 Right_Region_125 Region_125
+#> 4  right region 126 Right_Region_126 Region_126
+#> 5  right region 127 Right_Region_127 Region_127
+#> 6  right region 128 Right_Region_128 Region_128
+#> 7  right region 132 Right_Region_132 Region_132
+#> 8   left region 231  Left_Region_231 Region_231
+#> 9   left region 258  Left_Region_258 Region_258
+#> 10  left region 259  Left_Region_259 Region_259
 #> ... with 5 more rows
 ```

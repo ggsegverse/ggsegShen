@@ -37,23 +37,23 @@ shen268_cortical()
 #> 
 #> ── shen268_cortical ggseg atlas ────────────────────────────────────────────────
 #> Type: cortical
-#> Regions: 206
+#> Regions: 202
 #> Hemispheres: left, right
-#> Views: inferior, lateral, superior, medial
+#> Views: inferior, lateral, medial, superior
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (vertices)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>    hemi     region         label
-#> 1  left region 098 lh_Region_098
-#> 2  left region 134 lh_Region_134
-#> 3  left region 135 lh_Region_135
-#> 4  left region 136 lh_Region_136
-#> 5  left region 137 lh_Region_137
-#> 6  left region 138 lh_Region_138
-#> 7  left region 139 lh_Region_139
-#> 8  left region 140 lh_Region_140
-#> 9  left region 141 lh_Region_141
-#> 10 left region 142 lh_Region_142
-#> ... with 207 more rows
+#>    hemi     region         label    display
+#> 1  left region 134 lh_Region_134 Region_134
+#> 2  left region 135 lh_Region_135 Region_135
+#> 3  left region 136 lh_Region_136 Region_136
+#> 4  left region 137 lh_Region_137 Region_137
+#> 5  left region 138 lh_Region_138 Region_138
+#> 6  left region 139 lh_Region_139 Region_139
+#> 7  left region 140 lh_Region_140 Region_140
+#> 8  left region 141 lh_Region_141 Region_141
+#> 9  left region 142 lh_Region_142 Region_142
+#> 10 left region 143 lh_Region_143 Region_143
+#> ... with 193 more rows
 ```

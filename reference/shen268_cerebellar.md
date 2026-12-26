@@ -41,16 +41,16 @@ shen268_cerebellar()
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (vertices)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>     hemi     region            label
-#> 1  right Region_100 right_Region_100
-#> 2  right Region_102 right_Region_102
-#> 3  right Region_103 right_Region_103
-#> 4  right Region_104 right_Region_104
-#> 5  right Region_105 right_Region_105
-#> 6  right Region_107 right_Region_107
-#> 7  right Region_108 right_Region_108
-#> 8  right Region_109 right_Region_109
-#> 9  right Region_111 right_Region_111
-#> 10 right Region_112 right_Region_112
+#>     hemi     region            label    display
+#> 1  right region 100 right_Region_100 Region_100
+#> 2  right region 102 right_Region_102 Region_102
+#> 3  right region 103 right_Region_103 Region_103
+#> 4  right region 104 right_Region_104 Region_104
+#> 5  right region 105 right_Region_105 Region_105
+#> 6  right region 107 right_Region_107 Region_107
+#> 7  right region 108 right_Region_108 Region_108
+#> 8  right region 109 right_Region_109 Region_109
+#> 9  right region 111 right_Region_111 Region_111
+#> 10 right region 112 right_Region_112 Region_112
 #> ... with 29 more rows
 ```

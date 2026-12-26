@@ -1,6 +1,6 @@
 # ggsegShen
 
-Shen 268 functional parcellation atlas for the ggseg ecosystem.
+Shen 268 functional parcellation atlas for the ggsegverse.
 
 Shen X, Tokoglu F, Papademetris X, & Constable RT (2013). Groupwise
 whole-brain parcellation from resting-state fMRI data for network node
