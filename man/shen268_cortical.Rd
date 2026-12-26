@@ -12,7 +12,7 @@ A \link[ggseg.formats:ggseg_atlas]{ggseg.formats::ggseg_atlas} object (cortical)
 \description{
 Cortical regions from the Shen 268-node functional parcellation
 (Shen et al., 2013). Contains 2D polygon geometry for
-\code{\link[ggseg:ggbrain]{ggseg::geom_brain()}} and 3D vertex indices for \code{\link[ggseg3d:ggseg3d]{ggseg3d::ggseg3d()}}.
+\code{\link[ggseg:geom_brain]{ggseg::geom_brain()}} and 3D vertex indices for \code{\link[ggseg3d:ggseg3d]{ggseg3d::ggseg3d()}}.
 }
 \examples{
 shen268_cortical()
@@ -23,9 +23,9 @@ from resting-state fMRI data for network node identification.
 \doi{10.1016/j.neuroimage.2013.05.081}
 }
 \seealso{
-Other ggseg_atlases: 
-\code{\link{shen268_cerebellar}()},
-\code{\link{shen268_subcortical}()}
+Other ggseg_atlases:
+\code{\link[=shen268_cerebellar]{shen268_cerebellar()}},
+\code{\link[=shen268_subcortical]{shen268_subcortical()}}
 }
 \concept{cortical_atlases}
 \concept{ggseg_atlases}
