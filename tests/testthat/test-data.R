@@ -14,7 +14,7 @@ describe("shen268_cortical", {
         show.legend = FALSE
       ) +
       ggplot2::scale_fill_manual(
-        values = shen268_cortical()$palette,
+        values = ggseg.formats::atlas_palette(shen268_cortical()),
         na.value = "grey"
       ) +
       ggplot2::theme_void()

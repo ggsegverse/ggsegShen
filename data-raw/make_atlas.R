@@ -78,219 +78,69 @@ atlases <- create_wholebrain_from_volume(
   input_lut = lut_out,
   atlas_name = "shen268",
   output_dir = "data-raw/shen268",
-  regheader = TRUE,
+  projection_opts = list(registration = "header"),
+  context_opts = list(silhouette = "aseg"),
   skip_existing = TRUE,
-  cleanup = FALSE,
-  verbose = TRUE,
-  steps = 1:3
-)
-
-cli::cli_h2("Building 1mm anatomical reference volume for subcortical slices")
-fs_home <- Sys.getenv("FREESURFER_HOME", "/Applications/freesurfer/7.4.1")
-Sys.setenv(FREESURFER_HOME = fs_home)
-Sys.setenv(SUBJECTS_DIR = file.path(fs_home, "subjects"))
-
-aparc_aseg_src <- file.path(
-  fs_home,
-  "subjects/cvs_avg35_inMNI152/mri/aparc+aseg.mgz"
-)
-if (!file.exists(aparc_aseg_src)) {
-  cli::cli_abort("aparc+aseg source not found: {.path {aparc_aseg_src}}")
-}
-
-aparc_aseg_nii <- here::here("data-raw", "aparc_aseg_1mm.nii.gz")
-if (!file.exists(aparc_aseg_nii)) {
-  system2(
-    "mri_convert",
-    c(
-      shQuote(aparc_aseg_src),
-      shQuote(aparc_aseg_nii)
-    )
-  )
-}
-
-cvs_brain_src <- file.path(
-  fs_home,
-  "subjects/cvs_avg35_inMNI152/mri/brain.mgz"
-)
-cvs_brain_mask <- here::here("data-raw", "cvs_brain_mask.nii.gz")
-if (!file.exists(cvs_brain_mask)) {
-  tmp_brain <- tempfile(fileext = ".nii.gz")
-  system2("mri_convert", c(shQuote(cvs_brain_src), shQuote(tmp_brain)))
-  bvol <- RNifti::readNifti(tmp_brain)
-  bmask <- (as.array(bvol) > 0) * 1L
-  storage.mode(bmask) <- "integer"
-  RNifti::writeNifti(
-    RNifti::asNifti(bmask, reference = bvol),
-    cvs_brain_mask
-  )
-}
-
-shen_brain_mask <- here::here("data-raw", "shen_brain_mask.nii.gz")
-if (!file.exists(shen_brain_mask)) {
-  smask <- (arr > 0) * 1L
-  storage.mode(smask) <- "integer"
-  RNifti::writeNifti(
-    RNifti::asNifti(smask, reference = vol),
-    shen_brain_mask
-  )
-}
-
-shen_to_cvs_lta <- here::here("data-raw", "shen_to_cvs.lta")
-if (!file.exists(shen_to_cvs_lta)) {
-  cli::cli_alert_info("Co-registering Shen to cvs_avg35 (rigid + scale)")
-  system2(
-    "mri_coreg",
-    c(
-      "--mov",
-      shQuote(shen_brain_mask),
-      "--ref",
-      shQuote(cvs_brain_mask),
-      "--reg",
-      shQuote(shen_to_cvs_lta),
-      "--dof",
-      "12"
-    )
-  )
-}
-
-shen_1mm <- here::here("data-raw", "shen_1mm_coreg.nii.gz")
-if (!file.exists(shen_1mm)) {
-  system2(
-    "mri_vol2vol",
-    c(
-      "--mov",
-      shQuote(volume_file),
-      "--targ",
-      shQuote(aparc_aseg_src),
-      "--reg",
-      shQuote(shen_to_cvs_lta),
-      "--interp",
-      "nearest",
-      "--o",
-      shQuote(shen_1mm)
-    )
-  )
-}
-
-aparc <- RNifti::readNifti(aparc_aseg_nii)
-arr_aparc <- as.array(aparc)
-shen_subcort_idx <- lut$idx[lut$type == "subcortical"]
-
-cli::cli_alert_info(
-  "Resampling each subcortical label with trilinear + argmax \\
-   ({length(shen_subcort_idx)} labels)"
-)
-
-prob_dim <- dim(arr_aparc)
-prob_stack <- array(0, dim = c(prod(prob_dim), length(shen_subcort_idx)))
-for (i in seq_along(shen_subcort_idx)) {
-  id <- shen_subcort_idx[i]
-  bmask_2mm <- tempfile(fileext = ".nii.gz")
-  bmask_1mm <- tempfile(fileext = ".nii.gz")
-  bmask_arr <- (arr == id) * 1.0
-  RNifti::writeNifti(
-    RNifti::asNifti(bmask_arr, reference = vol),
-    bmask_2mm
-  )
-  system2(
-    "mri_vol2vol",
-    c(
-      "--mov",
-      shQuote(bmask_2mm),
-      "--targ",
-      shQuote(aparc_aseg_src),
-      "--reg",
-      shQuote(shen_to_cvs_lta),
-      "--interp",
-      "trilin",
-      "--o",
-      shQuote(bmask_1mm)
-    ),
-    stdout = FALSE,
-    stderr = FALSE
-  )
-  prob_stack[, i] <- as.numeric(as.array(RNifti::readNifti(bmask_1mm)))
-  unlink(c(bmask_2mm, bmask_1mm))
-}
-
-argmax_idx <- max.col(prob_stack, ties.method = "first")
-max_prob <- prob_stack[
-  cbind(seq_len(nrow(prob_stack)), argmax_idx)
-]
-keep <- max_prob > 0.3
-
-merged <- arr_aparc
-shen_smooth <- merged
-shen_smooth[] <- 0L
-shen_smooth[keep] <- as.integer(shen_subcort_idx[argmax_idx[keep]])
-for (id in shen_subcort_idx) {
-  merged[shen_smooth == id] <- id
-}
-storage.mode(merged) <- "integer"
-
-merged_file <- here::here(
-  "data-raw",
-  "shen268",
-  "shen268",
-  "subcort_anatomical.nii.gz"
-)
-dir.create(dirname(merged_file), showWarnings = FALSE, recursive = TRUE)
-merged_vol <- RNifti::asNifti(merged, reference = aparc)
-if (RNifti::orientation(merged_vol) != "RAS") {
-  RNifti::orientation(merged_vol) <- "RAS"
-}
-RNifti::writeNifti(merged_vol, merged_file)
-
-sub_lut <- lut_out[
-  lut_out$type == "subcortical",
-  c("idx", "label", "R", "G", "B", "A")
-]
-sub_lut_file <- here::here(
-  "data-raw",
-  "shen268",
-  "shen268",
-  "subcort_anatomical_lut.txt"
-)
-readr::write_tsv(sub_lut, sub_lut_file)
-
-# Frame the slabs on the parcels themselves and dilate so the 15 subcortical
-# parcels read as filled shapes inside the grey brain, not sparse slivers.
-subcort_slabs <- subcortical_slabs(
-  merged_file,
-  labels = shen_subcort_idx,
-  coronal = 3,
-  axial = 4,
-  pad = 2
-)
-
-cli::cli_h2("Creating subcortical atlas with anatomical context")
-.shen268_subcortical <- create_subcortical_from_volume(
-  input_volume = merged_file,
-  input_lut = sub_lut_file,
-  atlas_name = "shen268_subcortical",
-  slabs = subcort_slabs,
-  output_dir = here::here("data-raw", "shen268"),
-  tolerance = 1,
-  smoothness = 2,
-  decimate = 0.9,
-  dilate = 2L,
-  skip_existing = FALSE,
   cleanup = FALSE,
   verbose = TRUE
 )
-.shen268_subcortical <- .shen268_subcortical |>
-  ggseg.formats::atlas_view_gather() |>
-  atlas_smooth(keep = 0.3)
 
-# Even, distinct hues so the 15 parcels are individually distinguishable (the
-# raw Shen LUT is a near-flat green/magenta per-hemisphere gradient).
+# Functional clusters are small patches in any one slice, so they keep most
+# of their outline (light Chaikin, no dilation) and a third slab, the one
+# adding the most parcels axial_2 and coronal_2 miss, shows them continuing
+# from slice to slice.
+third_slab <- function(atlas, base = c("axial_2", "coronal_2")) {
+  pg <- ggseg.formats::atlas_polygons(atlas)
+  parcels <- ggseg.formats::atlas_labels(atlas)
+  views <- ggseg.formats::atlas_views(atlas)
+  drawn_in <- lapply(stats::setNames(views, views), function(v) {
+    pg$label[vapply(pg$geometry, function(g) v %in% g$view, TRUE)]
+  })
+  missing <- setdiff(parcels, unlist(drawn_in[base]))
+  extra <- setdiff(views, base)
+  gain <- vapply(drawn_in[extra], function(x) length(intersect(x, missing)), 1L)
+  if (max(gain) == 0L) {
+    gain <- vapply(
+      drawn_in[extra],
+      function(x) length(intersect(x, parcels)),
+      1L
+    )
+  }
+  c(base, names(which.max(gain)))
+}
+
+.shen268_subcortical <- atlases$subcortical |>
+  ggseg.formats::atlas_view_gather() |>
+  atlas_simplify(keep = 0.4, pattern = ggseg.formats::context()) |>
+  atlas_smooth(
+    smoothness = 0.4,
+    pattern = ggseg.formats::context(),
+    method = "chaikin"
+  ) |>
+  atlas_simplify(keep = 0.6, exclude = ggseg.formats::context()) |>
+  atlas_smooth(
+    smoothness = 0.2,
+    method = "chaikin",
+    exclude = ggseg.formats::context()
+  )
+.shen268_subcortical <- ggseg.formats::atlas_view_keep(
+  .shen268_subcortical,
+  third_slab(.shen268_subcortical)
+)
+undrawn <- ggseg.formats::atlas_undrawn(.shen268_subcortical)
+if (length(undrawn)) {
+  cli::cli_abort(c(
+    "The subcortical atlas does not draw every parcel.",
+    "x" = "Undrawn: {.val {undrawn}}"
+  ))
+}
+
 sub_lbl <- ggseg.formats::atlas_labels(.shen268_subcortical)
 sub_hues <- seq(15, 375, length.out = length(sub_lbl) + 1)[seq_along(sub_lbl)]
 set.seed(5)
-ggseg.formats::atlas_palette(.shen268_subcortical) <- setNames(
-  sample(grDevices::hcl(h = sub_hues, c = 90, l = 65)),
-  sub_lbl
+.shen268_subcortical <- ggseg.formats::set_atlas_palette(
+  .shen268_subcortical,
+  setNames(sample(grDevices::hcl(h = sub_hues, c = 90, l = 65)), sub_lbl)
 )
 
 cerebellar_idx <- lut$idx[lut$type == "cerebellar"]
@@ -327,11 +177,10 @@ cer_lut <- lut_out[
 ]
 
 .shen268_cerebellar <- create_cerebellar_from_volume(
-  volume = cerebellar_suit,
+  input_volume = cerebellar_suit,
   input_lut = cer_lut,
   atlas_name = "shen268_cerebellar",
   output_dir = "data-raw/shen268/shen268",
-  smooth_refinements = 2L,
   skip_existing = FALSE,
   cleanup = FALSE,
   verbose = TRUE
@@ -342,9 +191,9 @@ cer_lut <- lut_out[
 cer_lbl <- ggseg.formats::atlas_labels(.shen268_cerebellar)
 cer_hues <- seq(15, 375, length.out = length(cer_lbl) + 1)[seq_along(cer_lbl)]
 set.seed(3)
-ggseg.formats::atlas_palette(.shen268_cerebellar) <- setNames(
-  sample(grDevices::hcl(h = cer_hues, c = 90, l = 65)),
-  cer_lbl
+.shen268_cerebellar <- ggseg.formats::set_atlas_palette(
+  .shen268_cerebellar,
+  setNames(sample(grDevices::hcl(h = cer_hues, c = 90, l = 65)), cer_lbl)
 )
 
 .shen268_cortical <- atlases$cortical
