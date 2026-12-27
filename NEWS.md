@@ -1,3 +1,11 @@
+# ggsegShen 2.1.0
+
+- All three atlases are rebuilt from CANlab's 1 mm MNI152NLin6Asym warp of
+  the Shen parcellation instead of the Colin27-space 2 mm volume,
+  which sat misaligned ventrally against MNI templates
+- The atlas core carries a `network` column with CANlab's
+  node-to-network assignment (1-8)
+
 # ggsegShen 2.0.0
 
 - All three atlases are rebuilt with the current ggseg.extra pipeline as S7
