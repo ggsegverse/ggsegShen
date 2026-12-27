@@ -26,9 +26,10 @@ Remotes:
     ggsegverse/ggseg,
     ggsegverse/ggseg.formats,
     ggsegverse/ggseg3d
-URL: https://github.com/ggsegverse/ggsegShen
+URL: https://ggsegverse.github.io/ggsegShen/, https://github.com/ggsegverse/ggsegShen
 BugReports: https://github.com/ggsegverse/ggsegShen/issues
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
 LazyData: true
 Config/roxygen2/version: 8.1.1
+Config/Needs/website: ggsegverse/ggseg.docs
