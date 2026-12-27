@@ -56,9 +56,9 @@ connectivity, so the subcortical regions follow connectivity gradients
 rather than named anatomical structures (thalamus, caudate, etc.) and
 the left/right counts are not symmetric. Of the 268 parcels, 15 fall in
 subcortical territory by a centroid criterion. The greyscale anatomy
-behind the regions is FreeSurfer’s `cvs_avg35_inMNI152` aparc+aseg, used
-as a visual backdrop only — Shen on its own provides only parcel IDs
-without anatomical context. See
+behind the regions is the pipeline’s `aseg` silhouette, used as a visual
+backdrop only — Shen on its own provides only parcel IDs without
+anatomical context. See
 [`?shen268_subcortical`](https://ggseg.github.io/ggsegShen/reference/shen268_subcortical.md)
 for details.
 
@@ -72,6 +72,11 @@ plot(shen268_cerebellar())
 ![](reference/figures/README-shen-cerebellar-1.png)
 
 ## Data source
+
+The volume is CANlab’s 1 mm MNI152NLin6Asym warp of the original Colin27
+parcellation, with its node-to-network table carried as the `network`
+column of each atlas core:
+<https://github.com/canlab/Neuroimaging_Pattern_Masks/tree/master/Atlases_and_parcellations/2013_Shen_Constable_NIMG_268_parcellation>
 
 Shen X, Tokoglu F, Papademetris X, & Constable RT (2013). Groupwise
 whole-brain parcellation from resting-state fMRI data for network node
