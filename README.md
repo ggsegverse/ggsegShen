@@ -7,7 +7,7 @@
 <!-- badges: start -->
 
 [![R-CMD-check](https://github.com/ggsegverse/ggsegShen/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ggsegverse/ggsegShen/actions/workflows/R-CMD-check.yaml)
-[![r-universe](https://ggseg.r-universe.dev/badges/ggsegShen.png)](https://ggseg.r-universe.dev/ggsegShen)
+[![r-universe](https://ggsegverse.r-universe.dev/badges/ggsegShen.png)](https://ggsegverse.r-universe.dev/ggsegShen)
 <!-- badges: end -->
 
 Shen 268 functional parcellation atlas for the ggsegverse.
@@ -19,11 +19,11 @@ identification. *NeuroImage*, 82, 403-415.
 ## Installation
 
 We recommend installing the ggseg-atlases through the ggseg
-[r-universe](https://ggseg.r-universe.dev/ui#builds):
+[r-universe](https://ggsegverse.r-universe.dev/#builds):
 
 ``` r
 options(repos = c(
-  ggseg = "https://ggseg.r-universe.dev",
+  ggsegverse = "https://ggsegverse.r-universe.dev",
   CRAN = "https://cloud.r-project.org"
 ))
 
