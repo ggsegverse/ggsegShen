@@ -32,8 +32,8 @@ resting-state fMRI data for network node identification.
 ## See also
 
 Other ggseg_atlases:
-[`shen268_cortical()`](https://ggseg.github.io/ggsegShen/reference/shen268_cortical.md),
-[`shen268_subcortical()`](https://ggseg.github.io/ggsegShen/reference/shen268_subcortical.md)
+[`shen268_cortical()`](https://ggsegverse.github.io/ggsegShen/reference/shen268_cortical.md),
+[`shen268_subcortical()`](https://ggsegverse.github.io/ggsegShen/reference/shen268_subcortical.md)
 
 ## Examples
 

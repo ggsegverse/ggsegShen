@@ -59,7 +59,7 @@ subcortical territory by a centroid criterion. The greyscale anatomy
 behind the regions is the pipeline’s `aseg` silhouette, used as a visual
 backdrop only — Shen on its own provides only parcel IDs without
 anatomical context. See
-[`?shen268_subcortical`](https://ggseg.github.io/ggsegShen/reference/shen268_subcortical.md)
+[`?shen268_subcortical`](https://ggsegverse.github.io/ggsegShen/reference/shen268_subcortical.md)
 for details.
 
 ## Cerebellar atlas
