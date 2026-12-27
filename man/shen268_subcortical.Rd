@@ -23,11 +23,17 @@ caudate, or putamen, and the left/right counts are not symmetric.
 Of the 268 parcels, 15 fall in subcortical territory by a centroid
 criterion (\verb{|x| < 25 mm}, \verb{-20 < z < 20 mm}, \verb{-30 < y < 15 mm} in MNI).
 
-The greyscale anatomical context behind the regions comes from
-FreeSurfer's \code{cvs_avg35_inMNI152} aparc+aseg, used purely as a
-visual backdrop. The Shen volume is co-registered to that template
-(12-DOF affine) and resampled to 1 mm with per-label trilinear
-interpolation + argmax to keep boundaries smooth.
+The greyscale anatomical context behind the regions is the pipeline's
+\code{aseg} silhouette, used purely as a visual backdrop.
+}
+
+\section{Source volume and networks}{
+
+Built from CANlab's 1 mm MNI152NLin6Asym warp of the original Colin27
+parcellation (ANTs MultiLabel, sigma 0.5), which removes the ventral
+misalignment of the original against MNI152 templates. The atlas core
+carries a \code{network} column with CANlab's node-to-network assignment
+(integers 1-8).
 }
 
 \examples{

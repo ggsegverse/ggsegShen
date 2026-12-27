@@ -14,6 +14,15 @@ Cortical regions from the Shen 268-node functional parcellation
 (Shen et al., 2013). Contains 2D polygon geometry for
 \code{\link[ggseg:geom_brain]{ggseg::geom_brain()}} and 3D vertex indices for \code{\link[ggseg3d:ggseg3d]{ggseg3d::ggseg3d()}}.
 }
+\section{Source volume and networks}{
+
+Built from CANlab's 1 mm MNI152NLin6Asym warp of the original Colin27
+parcellation (ANTs MultiLabel, sigma 0.5), which removes the ventral
+misalignment of the original against MNI152 templates. The atlas core
+carries a \code{network} column with CANlab's node-to-network assignment
+(integers 1-8).
+}
+
 \examples{
 shen268_cortical()
 }

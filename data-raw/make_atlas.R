@@ -2,9 +2,30 @@ library(ggseg.extra)
 library(ggseg.formats)
 library(dplyr)
 
-
-volume_file <- here::here("data-raw", "shen_2mm_268_parcellation.nii.gz")
+# Source: CANlab's ANTs MultiLabel (sigma 0.5) warp of the original Colin27
+# parcellation into MNI152NLin6Asym, and its node -> network table.
+# https://github.com/canlab/Neuroimaging_Pattern_Masks/tree/master/Atlases_and_parcellations/2013_Shen_Constable_NIMG_268_parcellation
+# volume: commit b9a865b (2023-10-20); csv: commit 7ce5186 (2018-01-27)
+canlab_url <- paste0(
+  "https://raw.githubusercontent.com/canlab/Neuroimaging_Pattern_Masks/",
+  "master/Atlases_and_parcellations/2013_Shen_Constable_NIMG_268_parcellation/"
+)
+volume_file <- here::here(
+  "data-raw",
+  "shen_1mm_268_parcellation_MNI152NLin6Asym.nii.gz"
+)
+network_file <- here::here(
+  "data-raw",
+  "shen_268_parcellation_networklabels.csv"
+)
 lut_file <- here::here("data-raw", "Shen268_LUT.txt")
+palette_file <- here::here("data-raw", "Shen268_palette.tsv")
+
+for (f in c(volume_file, network_file)) {
+  if (!file.exists(f)) {
+    download.file(paste0(canlab_url, basename(f)), f, mode = "wb")
+  }
+}
 
 if (!file.exists(volume_file)) {
   cli::cli_abort("Volume not found: {.path {volume_file}}")
@@ -135,13 +156,6 @@ if (length(undrawn)) {
   ))
 }
 
-sub_lbl <- ggseg.formats::atlas_labels(.shen268_subcortical)
-sub_hues <- seq(15, 375, length.out = length(sub_lbl) + 1)[seq_along(sub_lbl)]
-set.seed(5)
-.shen268_subcortical <- ggseg.formats::set_atlas_palette(
-  .shen268_subcortical,
-  setNames(sample(grDevices::hcl(h = sub_hues, c = 90, l = 65)), sub_lbl)
-)
 
 cerebellar_idx <- lut$idx[lut$type == "cerebellar"]
 cerebellar_mni <- tempfile(fileext = ".nii.gz")
@@ -186,17 +200,33 @@ cer_lut <- lut_out[
   verbose = TRUE
 )
 
-# Distinct hues for the 39 cerebellar parcels (same reason as the subcortical:
-# the raw LUT is a near-flat green/magenta per-hemisphere gradient).
-cer_lbl <- ggseg.formats::atlas_labels(.shen268_cerebellar)
-cer_hues <- seq(15, 375, length.out = length(cer_lbl) + 1)[seq_along(cer_lbl)]
-set.seed(3)
-.shen268_cerebellar <- ggseg.formats::set_atlas_palette(
-  .shen268_cerebellar,
-  setNames(sample(grDevices::hcl(h = cer_hues, c = 90, l = 65)), cer_lbl)
-)
-
 .shen268_cortical <- atlases$cortical
+
+# Colours are pinned to the 2.0.0 release so a re-warp never recolours a
+# parcel; a parcel new to an atlas falls back to its LUT colour.
+pinned <- utils::read.delim(palette_file)
+networks <- utils::read.csv(network_file)
+# Each pipeline prefixes labels differently, so match on the parcel index.
+parcel_idx <- function(labels) as.integer(sub(".*_(\\d+)$", "\\1", labels))
+finish_atlas <- function(atlas) {
+  labels <- ggseg.formats::atlas_labels(atlas)
+  idx <- parcel_idx(labels)
+  colour <- pinned$colour[match(labels, pinned$label)]
+  fallback <- grDevices::rgb(lut$R, lut$G, lut$B, maxColorValue = 255)
+  colour[is.na(colour)] <- fallback[match(idx[is.na(colour)], lut$idx)]
+  atlas |>
+    ggseg.formats::set_atlas_palette(setNames(colour, labels)) |>
+    ggseg.formats::atlas_core_add(
+      data.frame(
+        label = labels,
+        network = as.integer(networks$Network[match(idx, networks$Node)])
+      ),
+      by = "label"
+    )
+}
+.shen268_cortical <- finish_atlas(.shen268_cortical)
+.shen268_subcortical <- finish_atlas(.shen268_subcortical)
+.shen268_cerebellar <- finish_atlas(.shen268_cerebellar)
 
 print(.shen268_cortical)
 print(.shen268_subcortical)

@@ -13,6 +13,15 @@ A \link[ggseg.formats:ggseg_atlas]{ggseg.formats::ggseg_atlas} object (subcortic
 Cerebellar regions from the Shen 268-node functional parcellation
 (Shen et al., 2013). Contains 2D polygon geometry and 3D meshes.
 }
+\section{Source volume and networks}{
+
+Built from CANlab's 1 mm MNI152NLin6Asym warp of the original Colin27
+parcellation (ANTs MultiLabel, sigma 0.5), which removes the ventral
+misalignment of the original against MNI152 templates. The atlas core
+carries a \code{network} column with CANlab's node-to-network assignment
+(integers 1-8).
+}
+
 \examples{
 shen268_cerebellar()
 }
