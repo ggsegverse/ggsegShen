@@ -26,11 +26,16 @@ symmetric. Of the 268 parcels, 15 fall in subcortical territory by a
 centroid criterion (`|x| < 25 mm`, `-20 < z < 20 mm`, `-30 < y < 15 mm`
 in MNI).
 
-The greyscale anatomical context behind the regions comes from
-FreeSurfer's `cvs_avg35_inMNI152` aparc+aseg, used purely as a visual
-backdrop. The Shen volume is co-registered to that template (12-DOF
-affine) and resampled to 1 mm with per-label trilinear interpolation +
-argmax to keep boundaries smooth.
+The greyscale anatomical context behind the regions is the pipeline's
+`aseg` silhouette, used purely as a visual backdrop.
+
+## Source volume and networks
+
+Built from CANlab's 1 mm MNI152NLin6Asym warp of the original Colin27
+parcellation (ANTs MultiLabel, sigma 0.5), which removes the ventral
+misalignment of the original against MNI152 templates. The atlas core
+carries a `network` column with CANlab's node-to-network assignment
+(integers 1-8).
 
 ## References
 
@@ -58,16 +63,16 @@ shen268_subcortical()
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>     hemi     region            label    display
-#> 1  right region 099 Right_Region_099 Region_099
-#> 2  right region 121 Right_Region_121 Region_121
-#> 3  right region 125 Right_Region_125 Region_125
-#> 4  right region 126 Right_Region_126 Region_126
-#> 5  right region 127 Right_Region_127 Region_127
-#> 6  right region 128 Right_Region_128 Region_128
-#> 7  right region 132 Right_Region_132 Region_132
-#> 8   left region 231  Left_Region_231 Region_231
-#> 9   left region 258  Left_Region_258 Region_258
-#> 10  left region 259  Left_Region_259 Region_259
+#>     hemi     region            label    display network
+#> 1  right region 099 Right_Region_099 Region_099       4
+#> 2  right region 121 Right_Region_121 Region_121       4
+#> 3  right region 125 Right_Region_125 Region_125       4
+#> 4  right region 126 Right_Region_126 Region_126       4
+#> 5  right region 127 Right_Region_127 Region_127       4
+#> 6  right region 128 Right_Region_128 Region_128       4
+#> 7  right region 132 Right_Region_132 Region_132       4
+#> 8   left region 231  Left_Region_231 Region_231       4
+#> 9   left region 258  Left_Region_258 Region_258       4
+#> 10  left region 259  Left_Region_259 Region_259       4
 #> ... with 5 more rows
 ```

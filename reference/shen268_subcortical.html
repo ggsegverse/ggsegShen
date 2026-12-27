@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsegShen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,11 +66,18 @@ parcels do not correspond one-to-one with structures like thalamus,
 caudate, or putamen, and the left/right counts are not symmetric.
 Of the 268 parcels, 15 fall in subcortical territory by a centroid
 criterion (<code>|x| &lt; 25 mm</code>, <code>-20 &lt; z &lt; 20 mm</code>, <code>-30 &lt; y &lt; 15 mm</code> in MNI).</p>
-<p>The greyscale anatomical context behind the regions comes from
-FreeSurfer's <code>cvs_avg35_inMNI152</code> aparc+aseg, used purely as a
-visual backdrop. The Shen volume is co-registered to that template
-(12-DOF affine) and resampled to 1 mm with per-label trilinear
-interpolation + argmax to keep boundaries smooth.</p>
+<p>The greyscale anatomical context behind the regions is the pipeline's
+<code>aseg</code> silhouette, used purely as a visual backdrop.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="source-volume-and-networks">Source volume and networks<a class="anchor" aria-label="anchor" href="#source-volume-and-networks"></a></h2>
+
+
+<p>Built from CANlab's 1 mm MNI152NLin6Asym warp of the original Colin27
+parcellation (ANTs MultiLabel, sigma 0.5), which removes the ventral
+misalignment of the original against MNI152 templates. The atlas core
+carries a <code>network</code> column with CANlab's node-to-network assignment
+(integers 1-8).</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -98,17 +105,17 @@ from resting-state fMRI data for network node identification.
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Rendering:</span> <span style="color: #00BB00;">✔</span> ggseg</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> ggseg3d (meshes)</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ────────────────────────────────────────────────────────────────────────────────</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     hemi     region            label    display</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  right region 099 Right_Region_099 Region_099</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  right region 121 Right_Region_121 Region_121</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  right region 125 Right_Region_125 Region_125</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  right region 126 Right_Region_126 Region_126</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  right region 127 Right_Region_127 Region_127</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  right region 128 Right_Region_128 Region_128</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  right region 132 Right_Region_132 Region_132</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8   left region 231  Left_Region_231 Region_231</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9   left region 258  Left_Region_258 Region_258</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10  left region 259  Left_Region_259 Region_259</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     hemi     region            label    display network</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  right region 099 Right_Region_099 Region_099       4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  right region 121 Right_Region_121 Region_121       4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  right region 125 Right_Region_125 Region_125       4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  right region 126 Right_Region_126 Region_126       4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  right region 127 Right_Region_127 Region_127       4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  right region 128 Right_Region_128 Region_128       4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  right region 132 Right_Region_132 Region_132       4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8   left region 231  Left_Region_231 Region_231       4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9   left region 258  Left_Region_258 Region_258       4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10  left region 259  Left_Region_259 Region_259       4</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-style: italic;">... with 5 more rows</span></span>
 </code></pre></div>
     </div>

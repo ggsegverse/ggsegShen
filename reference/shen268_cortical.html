@@ -11,7 +11,7 @@ ggseg::geom_brain() and 3D vertex indices for ggseg3d::ggseg3d()."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">ggsegShen</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,6 +59,16 @@ ggseg::geom_brain() and 3D vertex indices for ggseg3d::ggseg3d()."></head><body>
     <p>A <a href="https://ggsegverse.github.io/ggseg.formats/reference/ggseg_atlas.html" class="external-link">ggseg.formats::ggseg_atlas</a> object (cortical).</p>
     </div>
     <div class="section level2">
+    <h2 id="source-volume-and-networks">Source volume and networks<a class="anchor" aria-label="anchor" href="#source-volume-and-networks"></a></h2>
+
+
+<p>Built from CANlab's 1 mm MNI152NLin6Asym warp of the original Colin27
+parcellation (ANTs MultiLabel, sigma 0.5), which removes the ventral
+misalignment of the original against MNI152 templates. The atlas core
+carries a <code>network</code> column with CANlab's node-to-network assignment
+(integers 1-8).</p>
+    </div>
+    <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Shen X et al. (2013). Groupwise whole-brain parcellation
 from resting-state fMRI data for network node identification.
@@ -77,25 +87,25 @@ from resting-state fMRI data for network node identification.
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">shen268_cortical ggseg atlas</span> <span style="color: #00BBBB;">────────────────────────────────────────────────</span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Type: cortical</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Regions:</span> 202</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Regions:</span> 200</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Hemispheres:</span> left, right</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Views:</span> inferior, lateral, medial, superior</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Palette:</span> <span style="color: #00BB00;">✔</span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Rendering:</span> <span style="color: #00BB00;">✔</span> ggseg</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> ggseg3d (vertices)</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ────────────────────────────────────────────────────────────────────────────────</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hemi     region         label    display</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  left region 134 lh_Region_134 Region_134</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  left region 135 lh_Region_135 Region_135</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  left region 136 lh_Region_136 Region_136</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  left region 137 lh_Region_137 Region_137</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  left region 138 lh_Region_138 Region_138</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  left region 139 lh_Region_139 Region_139</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  left region 140 lh_Region_140 Region_140</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  left region 141 lh_Region_141 Region_141</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  left region 142 lh_Region_142 Region_142</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 left region 143 lh_Region_143 Region_143</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-style: italic;">... with 193 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    hemi     region         label    display network</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  left region 134 lh_Region_134 Region_134       3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  left region 135 lh_Region_135 Region_135       4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  left region 136 lh_Region_136 Region_136       4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  left region 137 lh_Region_137 Region_137       1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  left region 138 lh_Region_138 Region_138       3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  left region 139 lh_Region_139 Region_139       2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  left region 140 lh_Region_140 Region_140       1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  left region 141 lh_Region_141 Region_141       3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  left region 142 lh_Region_142 Region_142       2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 left region 143 lh_Region_143 Region_143       2</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-style: italic;">... with 191 more rows</span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
