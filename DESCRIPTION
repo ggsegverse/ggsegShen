@@ -1,12 +1,12 @@
 Package: ggsegShen
-Title: Shen 268 Functional Parcellation for the 'ggseg' Ecosystem
-Version: 2.1.0
+Title: Shen 268 Functional Parcellation for the 'ggsegverse' Ecosystem
+Version: 2.1.1
 Authors@R: c(
     person("Athanasia Mo", "Mowinckel", , "a.m.mowinckel@psykologi.uio.no", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-5756-0223"))
   )
 Description: Shen whole-brain parcellation of 268 functional nodes for the
-    'ggseg' ecosystem. Provides a unified 'ggseg_atlas' object with both 2D
+    'ggsegverse' ecosystem. Provides a unified 'ggseg_atlas' object with both 2D
     polygon geometry and 3D vertex indices, for use with 'ggseg' and 'ggseg3d'.
 License: CC0
 Encoding: UTF-8
