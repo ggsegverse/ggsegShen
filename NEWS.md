@@ -1,3 +1,7 @@
+# ggsegShen 2.1.1
+
+- The package describes itself as part of the ggsegverse
+
 # ggsegShen 2.1.0
 
 - All three atlases are rebuilt from CANlab's 1 mm MNI152NLin6Asym warp of
