@@ -1,6 +1,6 @@
 Package: ggsegShen
 Title: Shen 268 Functional Parcellation for the 'ggseg' Ecosystem
-Version: 2.0.0
+Version: 2.1.0
 Authors@R: c(
     person("Athanasia Mo", "Mowinckel", , "a.m.mowinckel@psykologi.uio.no", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-5756-0223"))
@@ -26,9 +26,10 @@ Remotes:
     ggsegverse/ggseg,
     ggsegverse/ggseg.formats,
     ggsegverse/ggseg3d
-URL: https://github.com/ggsegverse/ggsegShen
+URL: https://ggsegverse.github.io/ggsegShen/, https://github.com/ggsegverse/ggsegShen
 BugReports: https://github.com/ggsegverse/ggsegShen/issues
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
 LazyData: true
 Config/roxygen2/version: 8.1.1
+Config/Needs/website: ggsegverse/ggseg.docs

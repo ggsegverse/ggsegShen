@@ -252,7 +252,7 @@ idx	label	R	G	B	A	type
 251	Left_Region_251	235	96	151	0	cerebellar
 252	Left_Region_252	234	96	148	0	cerebellar
 253	Left_Region_253	234	97	146	0	cerebellar
-254	Region_254	234	98	143	0	cortical
+254	Left_Region_254	234	98	143	0	cerebellar
 255	Left_Region_255	234	98	141	0	cerebellar
 256	Left_Region_256	233	99	138	0	cerebellar
 257	Region_257	233	100	135	0	cortical

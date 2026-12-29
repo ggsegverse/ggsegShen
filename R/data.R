@@ -4,6 +4,13 @@
 #' (Shen et al., 2013). Contains 2D polygon geometry for
 #' [ggseg::geom_brain()] and 3D vertex indices for [ggseg3d::ggseg3d()].
 #'
+#' @section Source volume and networks:
+#' Built from CANlab's 1 mm MNI152NLin6Asym warp of the original Colin27
+#' parcellation (ANTs MultiLabel, sigma 0.5), which removes the ventral
+#' misalignment of the original against MNI152 templates. The atlas core
+#' carries a `network` column with CANlab's node-to-network assignment
+#' (integers 1-8).
+#'
 #' @family ggseg_atlases
 #' @family cortical_atlases
 #'
@@ -30,11 +37,15 @@ shen268_cortical <- function() .shen268_cortical # nolint: object_usage_linter.
 #' Of the 268 parcels, 15 fall in subcortical territory by a centroid
 #' criterion (`|x| < 25 mm`, `-20 < z < 20 mm`, `-30 < y < 15 mm` in MNI).
 #'
-#' The greyscale anatomical context behind the regions comes from
-#' FreeSurfer's `cvs_avg35_inMNI152` aparc+aseg, used purely as a
-#' visual backdrop. The Shen volume is co-registered to that template
-#' (12-DOF affine) and resampled to 1 mm with per-label trilinear
-#' interpolation + argmax to keep boundaries smooth.
+#' The greyscale anatomical context behind the regions is the pipeline's
+#' `aseg` silhouette, used purely as a visual backdrop.
+#'
+#' @section Source volume and networks:
+#' Built from CANlab's 1 mm MNI152NLin6Asym warp of the original Colin27
+#' parcellation (ANTs MultiLabel, sigma 0.5), which removes the ventral
+#' misalignment of the original against MNI152 templates. The atlas core
+#' carries a `network` column with CANlab's node-to-network assignment
+#' (integers 1-8).
 #'
 #' @family ggseg_atlases
 #' @family subcortical_atlases
@@ -53,6 +64,13 @@ shen268_subcortical <- function() .shen268_subcortical
 #'
 #' Cerebellar regions from the Shen 268-node functional parcellation
 #' (Shen et al., 2013). Contains 2D polygon geometry and 3D meshes.
+#'
+#' @section Source volume and networks:
+#' Built from CANlab's 1 mm MNI152NLin6Asym warp of the original Colin27
+#' parcellation (ANTs MultiLabel, sigma 0.5), which removes the ventral
+#' misalignment of the original against MNI152 templates. The atlas core
+#' carries a `network` column with CANlab's node-to-network assignment
+#' (integers 1-8).
 #'
 #' @family ggseg_atlases
 #' @family cerebellar_atlases
