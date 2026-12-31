@@ -8,7 +8,7 @@
   "codeRepository": "https://github.com/ggsegverse/ggsegShen",
   "issueTracker": "https://github.com/ggsegverse/ggsegShen/issues",
   "license": "https://spdx.org/licenses/CC0-1.0",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "R",
@@ -144,7 +144,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "2895.188KB",
+  "fileSize": "2896.065KB",
   "releaseNotes": "https://github.com/ggsegverse/ggsegShen/blob/main/NEWS.md",
   "readme": "https://github.com/ggsegverse/ggsegShen/blob/main/README.md",
   "contIntegration": "https://github.com/ggsegverse/ggsegShen/actions/workflows/R-CMD-check.yaml"
