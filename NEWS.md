@@ -1,3 +1,7 @@
+# ggsegShen 2.1.2
+
+- The package describes itself as part of the ggsegverse
+
 # ggsegShen 2.1.1
 
 - `region` drops the tokens that name no structure -- a hemisphere left
