@@ -63,16 +63,16 @@ shen268_subcortical()
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>     hemi     region            label    display network
-#> 1  right region 099 Right_Region_099 Region_099       4
-#> 2  right region 121 Right_Region_121 Region_121       4
-#> 3  right region 125 Right_Region_125 Region_125       4
-#> 4  right region 126 Right_Region_126 Region_126       4
-#> 5  right region 127 Right_Region_127 Region_127       4
-#> 6  right region 128 Right_Region_128 Region_128       4
-#> 7  right region 132 Right_Region_132 Region_132       4
-#> 8   left region 231  Left_Region_231 Region_231       4
-#> 9   left region 258  Left_Region_258 Region_258       4
-#> 10  left region 259  Left_Region_259 Region_259       4
+#>     hemi region            label    display network
+#> 1  right    099 Right_Region_099 Region 099       4
+#> 2  right    121 Right_Region_121 Region 121       4
+#> 3  right    125 Right_Region_125 Region 125       4
+#> 4  right    126 Right_Region_126 Region 126       4
+#> 5  right    127 Right_Region_127 Region 127       4
+#> 6  right    128 Right_Region_128 Region 128       4
+#> 7  right    132 Right_Region_132 Region 132       4
+#> 8   left    231  Left_Region_231 Region 231       4
+#> 9   left    258  Left_Region_258 Region 258       4
+#> 10  left    259  Left_Region_259 Region 259       4
 #> ... with 5 more rows
 ```

@@ -52,16 +52,16 @@ shen268_cortical()
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (vertices)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>    hemi     region         label    display network
-#> 1  left region 134 lh_Region_134 Region_134       3
-#> 2  left region 135 lh_Region_135 Region_135       4
-#> 3  left region 136 lh_Region_136 Region_136       4
-#> 4  left region 137 lh_Region_137 Region_137       1
-#> 5  left region 138 lh_Region_138 Region_138       3
-#> 6  left region 139 lh_Region_139 Region_139       2
-#> 7  left region 140 lh_Region_140 Region_140       1
-#> 8  left region 141 lh_Region_141 Region_141       3
-#> 9  left region 142 lh_Region_142 Region_142       2
-#> 10 left region 143 lh_Region_143 Region_143       2
+#>    hemi region         label    display network
+#> 1  left    134 lh_Region_134 Region 134       3
+#> 2  left    135 lh_Region_135 Region 135       4
+#> 3  left    136 lh_Region_136 Region 136       4
+#> 4  left    137 lh_Region_137 Region 137       1
+#> 5  left    138 lh_Region_138 Region 138       3
+#> 6  left    139 lh_Region_139 Region 139       2
+#> 7  left    140 lh_Region_140 Region 140       1
+#> 8  left    141 lh_Region_141 Region 141       3
+#> 9  left    142 lh_Region_142 Region 142       2
+#> 10 left    143 lh_Region_143 Region 143       2
 #> ... with 191 more rows
 ```
